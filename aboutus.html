@@ -1,0 +1,65 @@
+<html>
+<head>
+    <title>
+        BMI Calculator App by Kamal Sir
+    </title>
+
+    <style>
+        * { font-size: 40px; text-align:center; font-family: Cambria;}
+        body { background-color: linen; }
+        .nav { background-color: black; }
+        .nav a { color: white; text-decoration:none; margin:5%;}
+        h2 { border:solid; width:70%; margin:auto; padding:1%;}
+        .btn { width: 20%; margin:1%;}
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <a href="index.html"> Home </a>
+        <a href="aboutus.html"> AboutUs </a>
+    </div>
+
+    <h1> About Us </h1>
+    <h2> Kamal Classes Thane and Online </h2>
+    <br/>
+    <h2> Python FSD, Java FSD and JavaScript FSD </h2>
+    <br/>
+
+    <form onsubmit="process(event)">
+        <input type="submit" value="WhatsApp" class="btn"/>
+        <input type="submit" value="Email" class="btn"/>
+    </form>
+
+    <script>
+        function process(event)
+        {
+            event.preventDefault();
+
+            let action = document.activeElement.value;
+
+            if (action === "WhatsApp")
+            {
+                let mobile = "918369084928";
+                let msg = "Hello";
+                let url = "https://web.whatsapp.com/send?phone=" + mobile + "&text=" + encodeURIComponent(msg);
+                window.open(url, "_blank");
+            }
+            else if (action === "Email")
+            {
+                let email = "classeskamalsir@gmail.com";
+                let subject = "Message From Website";
+                let msg = "I need info ";
+
+                let url =
+                    "https://mail.google.com/mail/?view=cm&fs=1"
+                    + "&to=" + email
+                    + "&su=" + encodeURIComponent(subject)
+                    + "&body=" + encodeURIComponent(msg);
+
+                window.open(url);
+            }
+        }
+    </script>
+</body>
+</html>

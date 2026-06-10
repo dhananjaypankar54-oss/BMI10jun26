@@ -1,0 +1,66 @@
+<html>
+<head>
+    <title>
+        Height Converter App by Kamal Sir
+    </title>
+
+    <style>
+        * { font-size:40px; text-align:center; font-family:Cambria; }
+        body { background-color: linen; }
+
+        .nav { background-color:black; }
+        .nav a { color:white; text-decoration:none; margin:5%; }
+
+        input { width:20%; }
+    </style>
+</head>
+
+<body>
+
+    <div class="nav">
+        <a href="index.html"> Home </a>
+        <a href="aboutus.html"> AboutUs </a>
+        <a href="heightconverter.html"> Height Converter </a>
+    </div>
+
+    <h1> Height Converter App </h1>
+
+    <form>
+        <label> Feet </label>
+        <input type="number" id="id_feet" min="0"/>
+
+        <br/><br/>
+
+        <label> Inches </label>
+        <input type="number" id="id_inches" min="0" max="11"/>
+
+        <br/><br/>
+
+        <label> Meters </label>
+        <input type="number" id="id_meter" readonly/>
+    </form>
+
+    <script>
+
+        let feet = document.getElementById("id_feet");
+        let inches = document.getElementById("id_inches");
+        let meter = document.getElementById("id_meter");
+
+        function convert()
+        {
+            let ft = parseFloat(feet.value) || 0;
+            let inch = parseFloat(inches.value) || 0;
+
+            let totalInches = (ft * 12) + inch;
+            let m = totalInches * 0.0254;
+
+            meter.value = m.toFixed(2);
+        }
+
+        feet.addEventListener("input", convert);
+        inches.addEventListener("input", convert);
+
+    </script>
+
+</body>
+</html>
